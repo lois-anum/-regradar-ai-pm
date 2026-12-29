@@ -1,0 +1,1051 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RegRadar helps financial services teams translate regulatory publications into actionable, evidence-linked impact assessments for human review.">
+  <title>RegRadar | Regulatory Change, Made Actionable</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --plum: #29232F;
+      --plum-soft: #403747;
+      --ivory: #F4F0E8;
+      --paper: #FBF9F5;
+      --terracotta: #A85F49;
+      --sage: #798777;
+      --sage-light: #E7EBE3;
+      --ink: #302B32;
+      --muted: #77716F;
+      --line: #DED8CE;
+      --white: #FFFFFF;
+      --serif: 'Literata', Georgia, serif;
+      --sans: 'Karla', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--terracotta);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+
+    h1 { font-size: clamp(43px, 6vw, 72px); }
+    h2 { font-size: clamp(32px, 4vw, 47px); }
+    h3 { font-size: 23px; }
+
+    p { color: var(--muted); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 21px;
+      border: 1px solid var(--plum);
+      background: var(--plum);
+      color: var(--white);
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--plum);
+    }
+
+    .button.secondary:hover {
+      color: var(--white);
+      background: var(--plum);
+      border-color: var(--plum);
+    }
+
+    /* Navigation */
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(244,240,232,.94);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--plum);
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--terracotta);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--terracotta);
+      font-family: var(--sans);
+      font-size: 17px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    /* Hero */
+
+    .hero {
+      padding: 100px 0 92px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      color: var(--plum);
+      margin: 19px 0 24px;
+      max-width: 700px;
+    }
+
+    .hero h1 em {
+      color: var(--terracotta);
+      font-style: normal;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      font-size: 19px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .hero-note {
+      margin-top: 25px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Editorial product visual */
+
+    .visual {
+      position: relative;
+      background: var(--plum);
+      color: var(--ivory);
+      padding: 32px;
+      min-height: 420px;
+      box-shadow: 16px 16px 0 var(--sage-light);
+    }
+
+    .visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #A9B99F;
+      margin-right: 7px;
+    }
+
+    .visual-label {
+      color: #C6B9C5;
+      font-size: 12px;
+      margin-top: 28px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .visual h2 {
+      font-size: 33px;
+      margin: 9px 0 25px;
+      max-width: 390px;
+    }
+
+    .visual-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255,255,255,.17);
+    }
+
+    .visual-stat strong {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .visual-stat span {
+      color: #C6B9C5;
+      font-size: 13px;
+    }
+
+    .visual-foot {
+      color: #C6B9C5;
+      font-size: 12px;
+      margin-top: 19px;
+    }
+
+    /* Sections */
+
+    section { padding: 92px 0; }
+
+    .section-heading {
+      max-width: 690px;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      color: var(--plum);
+      margin: 15px 0;
+    }
+
+    .section-heading p {
+      font-size: 18px;
+      max-width: 650px;
+    }
+
+    .problem {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: start;
+    }
+
+    .problem-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .problem-list li {
+      display: flex;
+      gap: 15px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .problem-list li::before {
+      content: "—";
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Workflow */
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .step {
+      padding: 25px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      min-height: 235px;
+    }
+
+    .step-number {
+      color: var(--terracotta);
+      font-family: var(--serif);
+      font-size: 30px;
+    }
+
+    .step h3 {
+      color: var(--plum);
+      margin: 20px 0 10px;
+      font-size: 21px;
+    }
+
+    .step p {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* Product preview */
+
+    .product-section {
+      background: var(--plum);
+      color: var(--ivory);
+    }
+
+    .product-section .eyebrow { color: #D69A83; }
+
+    .product-section h2 { color: var(--ivory); }
+
+    .product-section .section-heading p {
+      color: #C8BEC9;
+    }
+
+    .desk {
+      background: #F8F6F1;
+      color: var(--ink);
+      border-radius: 5px;
+      padding: 25px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+
+    .desk-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .desk-header strong {
+      font-family: var(--serif);
+      font-size: 23px;
+      color: var(--plum);
+    }
+
+    .demo-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--sage);
+      border: 1px solid #CBD4C6;
+      padding: 6px 9px;
+      border-radius: 2px;
+    }
+
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .desk-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .desk-card h3 {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--plum);
+      margin: 0 0 14px;
+      letter-spacing: 0;
+    }
+
+    .desk-card p {
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    .document {
+      background: var(--ivory);
+      padding: 13px;
+      font-size: 12px;
+      color: #5D5655;
+      border-left: 3px solid var(--terracotta);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 2px;
+      background: var(--sage-light);
+      color: #4E634C;
+    }
+
+    .status.review {
+      background: #F3E7E0;
+      color: #8E4E3C;
+    }
+
+    .desk-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .audit-line {
+      border-left: 2px solid var(--sage);
+      padding-left: 12px;
+      margin: 10px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .desk-disclaimer {
+      color: #6E6670;
+      font-size: 12px;
+      margin-top: 17px;
+    }
+
+    /* Principles */
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .principle-quote {
+      border-left: 3px solid var(--terracotta);
+      padding: 10px 0 10px 27px;
+      font-family: var(--serif);
+      font-size: clamp(27px, 3vw, 38px);
+      line-height: 1.35;
+      color: var(--plum);
+    }
+
+    .principle-quote em {
+      color: var(--terracotta);
+      font-style: normal;
+    }
+
+    .principle-points {
+      display: grid;
+      gap: 20px;
+    }
+
+    .principle-points div {
+      padding-bottom: 17px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .principle-points strong {
+      display: block;
+      color: var(--plum);
+      margin-bottom: 5px;
+    }
+
+    .principle-points span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Value */
+
+    .value {
+      background: var(--sage-light);
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .value-number {
+      font-family: var(--serif);
+      font-size: clamp(70px, 10vw, 112px);
+      line-height: 1;
+      color: var(--plum);
+    }
+
+    .value-number span {
+      color: var(--terracotta);
+    }
+
+    .value-copy h2 {
+      color: var(--plum);
+      margin: 0 0 17px;
+    }
+
+    .value-copy p { max-width: 650px; }
+
+    .qualification {
+      font-size: 12px;
+      color: #6D766B;
+      margin-top: 15px;
+    }
+
+    /* Demo */
+
+    .demo {
+      background: var(--paper);
+      text-align: center;
+    }
+
+    .demo .section-heading {
+      margin: 0 auto 30px;
+    }
+
+    .demo .section-heading p {
+      margin-inline: auto;
+    }
+
+    .demo-panel {
+      max-width: 760px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      padding: 38px;
+    }
+
+    .demo-panel h3 {
+      color: var(--plum);
+      margin: 0 0 12px;
+    }
+
+    .demo-panel p {
+      max-width: 560px;
+      margin: 0 auto 23px;
+    }
+
+    .demo-note {
+      font-size: 12px;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--plum);
+      color: var(--ivory);
+      padding: 45px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    footer .brand { color: var(--ivory); }
+
+    footer p {
+      color: #C8BEC9;
+      font-size: 13px;
+      margin: 8px 0 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover { color: #D69A83; }
+
+    @media (max-width: 850px) {
+      .hero-grid, .problem-grid, .principles-grid, .value-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .workflow { grid-template-columns: 1fr 1fr; }
+
+      .hero { padding: 70px 0; }
+
+      section { padding: 70px 0; }
+    }
+
+    @media (max-width: 600px) {
+      .container { width: min(100% - 32px, 1160px); }
+
+      nav { min-height: 68px; }
+
+      .nav-links { gap: 14px; font-size: 12px; }
+
+      .nav-links a:nth-child(1),
+      .nav-links a:nth-child(2) { display: none; }
+
+      .brand { font-size: 21px; }
+
+      .workflow, .desk-grid, .desk-bottom { grid-template-columns: 1fr; }
+
+      .visual { padding: 24px; min-height: auto; }
+
+      .desk { padding: 13px; }
+
+      .desk-header { align-items: flex-start; flex-direction: column; }
+
+      .demo-panel { padding: 25px 18px; }
+
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-mark">R</span>
+        RegRadar
+      </a>
+
+      <div class="nav-links">
+        <a href="#approach">Our approach</a>
+        <a href="#product">The product</a>
+        <a href="#principles">Principles</a>
+        <a href="#demo">Prototype</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="eyebrow">Regulatory intelligence · Financial services</div>
+
+        <h1>
+          Regulatory change,
+          <em>translated into</em>
+          actionable decisions.
+        </h1>
+
+        <p class="hero-copy">
+          RegRadar helps financial services teams assess regulatory
+          publications against internal policies, identify potentially
+          affected areas and produce evidence-linked draft assessments
+          for human review.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#demo">Explore the prototype ↗</a>
+          <a class="button secondary" href="#approach">Discover the approach</a>
+        </div>
+
+        <p class="hero-note">
+          An AI-assisted regulatory change management concept.
+        </p>
+      </div>
+
+      <div class="visual">
+        <div class="visual-top">
+          <span>RegRadar / Intelligence</span>
+          <span><i class="live-dot"></i> Triage workflow</span>
+        </div>
+
+        <div class="visual-label">From publication to decision</div>
+
+        <h2>Less time searching. More time assessing.</h2>
+
+        <div class="visual-stat">
+          <span>01 / Identify</span>
+          <strong>Regulatory updates</strong>
+        </div>
+
+        <div class="visual-stat">
+          <span>02 / Compare</span>
+          <strong>Internal policies</strong>
+        </div>
+
+        <div class="visual-stat">
+          <span>03 / Review</span>
+          <strong>Evidence & actions</strong>
+        </div>
+
+        <div class="visual-foot">
+          AI drafts. A named analyst signs off. Every step is logged.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+
+  <section class="problem" id="approach">
+    <div class="container problem-grid">
+
+      <div class="section-heading">
+        <div class="eyebrow">The operational challenge</div>
+        <h2>Regulatory change is constant. The capacity to assess it is not.</h2>
+        <p>
+          Regulatory teams must interpret a growing stream of publications,
+          understand their relevance and determine whether internal policies
+          or processes need to change.
+        </p>
+      </div>
+
+      <ul class="problem-list">
+        <li>Manual review of lengthy regulatory publications.</li>
+        <li>Time-consuming comparisons against internal policy documents.</li>
+        <li>Difficulty tracing conclusions back to source evidence.</li>
+        <li>Inconsistent assessment processes across teams.</li>
+        <li>Pressure to maintain clear accountability and audit records.</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+
+  <section>
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">The RegRadar approach</div>
+        <h2>Four stages. One traceable workflow.</h2>
+        <p>
+          A structured approach to moving from regulatory publication
+          to a reviewable impact assessment.
+        </p>
+      </div>
+
+      <div class="workflow">
+
+        <article class="step">
+          <div class="step-number">01</div>
+          <h3>Publication intake</h3>
+          <p>
+            Upload a regulatory publication in PDF or text format
+            and capture the source for assessment.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">02</div>
+          <h3>Policy comparison</h3>
+          <p>
+            Compare the publication against an internal policy library
+            to surface potentially relevant overlaps.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">03</div>
+          <h3>Draft assessment</h3>
+          <p>
+            Generate a structured assessment with a relevance verdict,
+            confidence indication, evidence and suggested actions.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">04</div>
+          <h3>Human sign-off</h3>
+          <p>
+            Record the analyst's decision and comment, retain a
+            timestamped audit trail and export the assessment.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT PREVIEW -->
+
+  <section class="product-section" id="product">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Inside the product</div>
+        <h2>A regulatory change triage desk.</h2>
+        <p>
+          The prototype brings publication intake, policy comparison,
+          draft assessment and analyst oversight into one workflow.
+        </p>
+      </div>
+
+      <div class="desk">
+
+        <div class="desk-header">
+          <strong>RegRadar — Triage Desk</strong>
+          <span class="demo-label">ILLUSTRATIVE INTERFACE PREVIEW</span>
+        </div>
+
+        <div class="desk-grid">
+
+          <div class="desk-card">
+            <h3>01 / Publication</h3>
+            <div class="document">
+              <strong>CP-EX 26/3</strong><br>
+              Complaints outcome reporting<br><br>
+              Regulatory publication uploaded for review.
+            </div>
+            <p>Source document · PDF / TXT / Markdown</p>
+          </div>
+
+          <div class="desk-card">
+            <h3>02 / Policy library</h3>
+            <div class="document">
+              <strong>Internal policy documents</strong><br><br>
+              Customer complaints policy<br>
+              Data governance policy<br>
+              Operational controls policy
+            </div>
+            <p>Policy documents supplied for comparison.</p>
+          </div>
+
+          <div class="desk-card">
+            <h3>03 / Draft assessment</h3>
+            <span class="status review">REVIEW REQUIRED</span>
+            <p><strong>Relevance:</strong> Draft verdict</p>
+            <p><strong>Confidence:</strong> Assessment indicator</p>
+            <p><strong>Evidence:</strong> Publication and policy excerpts</p>
+            <p><strong>Next steps:</strong> Suggested actions for review</p>
+          </div>
+
+          <div class="desk-card">
+            <h3>04 / Analyst oversight</h3>
+            <span class="status">HUMAN REVIEW</span>
+            <div class="audit-line">
+              Assessment generated · Draft recorded
+            </div>
+            <div class="audit-line">
+              Evidence checks · Review required
+            </div>
+            <div class="audit-line">
+              Analyst decision · Timestamped record
+            </div>
+          </div>
+
+        </div>
+
+        <p class="desk-disclaimer">
+          Conceptual interface preview. Assessment content and policy examples
+          are illustrative, not live regulatory findings or production data.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GOVERNANCE PRINCIPLES -->
+
+  <section id="principles">
+    <div class="container principles-grid">
+
+      <div class="principle-quote">
+        AI drafts. A named analyst signs off.
+        <em>Every step is logged.</em>
+      </div>
+
+      <div>
+        <div class="eyebrow">Designed for accountable AI</div>
+        <h2>Automation should support judgement, not replace it.</h2>
+
+        <div class="principle-points">
+          <div>
+            <strong>Evidence-led assessments</strong>
+            <span>
+              Surface relevant excerpts so reviewers can trace
+              draft conclusions back to source material.
+            </span>
+          </div>
+
+          <div>
+            <strong>Human accountability</strong>
+            <span>
+              Keep the analyst responsible for reviewing and
+              recording the final decision.
+            </span>
+          </div>
+
+          <div>
+            <strong>Traceable activity</strong>
+            <span>
+              Capture key workflow events and retain an audit
+              record of the assessment process.
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VALUE PROPOSITION -->
+
+  <section class="value">
+    <div class="container value-grid">
+
+      <div>
+        <div class="value-number">70<span>%</span></div>
+        <div class="eyebrow">Illustrative efficiency target</div>
+      </div>
+
+      <div class="value-copy">
+        <h2>Make more room for meaningful analysis.</h2>
+        <p>
+          RegRadar explores whether AI-assisted intake, policy matching
+          and structured assessment can reduce the time analysts spend
+          on initial regulatory change triage.
+        </p>
+        <p>
+          The 70% figure is a target hypothesis for future evaluation,
+          not a measured or validated product outcome.
+        </p>
+        <div class="qualification">
+          Actual efficiency gains would need to be established through
+          controlled testing against a defined manual baseline.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROTOTYPE -->
+
+  <section class="demo" id="demo">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Explore the concept</div>
+        <h2>See the triage workflow in action.</h2>
+        <p>
+          Explore the interactive prototype and follow the journey
+          from regulatory publication to draft assessment and
+          analyst sign-off.
+        </p>
+      </div>
+
+      <div class="demo-panel">
+        <h3>RegRadar — Triage Desk</h3>
+        <p>
+          The prototype includes a local Demo Mode using keyword matching
+          and an optional Live Gemini API mode for AI-generated assessments.
+          Both are intended to support exploration of the workflow.
+        </p>
+
+        <!--
+          Keep regradar-v2-modern.html in the same GitHub repository
+          as this index.html file for this link to work.
+        -->
+
+        <a class="button" href="./regradar-v2-modern.html">
+          Open interactive prototype ↗
+        </a>
+
+        <p class="demo-note">
+          Concept prototype. Not a production regulatory compliance system.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-inner">
+
+    <div>
+      <a class="brand" href="#">
+        <span class="brand-mark">R</span>
+        RegRadar
+      </a>
+      <p>Regulatory intelligence with human accountability.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#approach">Our approach</a>
+      <a href="#product">The product</a>
+      <a href="#principles">Principles</a>
+      <a href="#demo">Prototype</a>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
