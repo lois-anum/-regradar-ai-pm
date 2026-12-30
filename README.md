@@ -1,6 +1,13 @@
 # RegRadar: AI-Powered Regulatory Change Management
 ### Product Portfolio Project | AI Product Management
 
+
+## Explore RegRadar
+
+- **[View Live Product](https://lois-anum.github.io/-regradar-ai-pm/)** – Explore the product landing page and interactive experience.
+- **[Watch Prototype Walkthrough](https://drive.google.com/file/d/1ncL-Tr4LPTNlbfefWJNp-XuLk-s_PoW6/view)** – Watch a demonstration of the prototype and its key workflows.
+- **[Explore Interactive Prototype](https://lois-anum.github.io/-regradar-ai-pm/regradar-v2-modern.html)** – Launch the working HTML prototype.
+
 ---
 
 ## Overview
